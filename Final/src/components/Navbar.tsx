@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -40,32 +41,8 @@ export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/95 md:bg-white/88 md:backdrop-blur-md border-b border-[#D4E5FA]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-[68px] sm:h-[76px] flex items-center justify-between gap-4 sm:gap-8">
-        {/* Zone 1: Prominent Top-Left Brand Mark */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('/')}
-          className="flex items-center gap-2.5 sm:gap-3.5 text-left whitespace-nowrap shrink-0 group cursor-pointer focus-visible:rounded-xl"
-          aria-label="URBAN DESIGNERS Home"
-        >
-          <motion.span
-            whileHover={{ scale: 1.07, rotate: -3 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[#FACC15] bg-[#FDE047] overflow-hidden flex items-center justify-center shrink-0 shadow-sm"
-          >
-            <img
-              src={BRAND.logos.yellowBg}
-              alt="URBAN DESIGNERS logo"
-              className="w-full h-full object-cover scale-105"
-              referrerPolicy="no-referrer"
-            />
-          </motion.span>
-          <span className="font-display font-bold text-base sm:text-xl tracking-tight text-[#0F1F45] group-hover:text-[#1D4ED8] transition-colors duration-150 whitespace-nowrap shrink-0">
-            URBAN DESIGNERS
-          </span>
-        </button>
 
-        {/* Zone 2: Clean single-line text navigation links with gliding indicator */}
+        {/* Navigation Links */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
           {NAV_LINKS.map((item) => {
             const isActive = currentRoute === item.route;
@@ -94,7 +71,7 @@ export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Trigger */}
+        {/* Primary Action + Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <MagneticWrap className="hidden sm:inline-block">
             <button
@@ -159,6 +136,7 @@ export default function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               >
                 Get a Quote
               </button>
+
               <div className="flex items-center justify-between text-xs text-[#4A6085] px-1 pt-1">
                 <a href={`tel:+91${BRAND.phones[0].raw}`} className="hover:text-[#1D4ED8] font-medium">
                   {BRAND.phones[0].display}
